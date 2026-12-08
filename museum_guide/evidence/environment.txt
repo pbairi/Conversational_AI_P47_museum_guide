@@ -1,0 +1,5 @@
+Python 3.13.18
+faiss-cpu==1.16.0
+numpy==2.5.3
+pytest==9.1.1
+scikit-learn==1.9.1

@@ -1,0 +1,8 @@
+# Core (required)
+numpy>=1.26
+faiss-cpu>=1.8
+scikit-learn>=1.4        # offline LSA embedding fallback
+pytest>=8.0
+
+# Preferred embedding model (recommended; needs a one-off ~90 MB model download from Hugging Face)
+sentence-transformers>=2.7

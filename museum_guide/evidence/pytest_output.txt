@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /home/claude/museum_guide
+configfile: pytest.ini
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 18 items
+
+tests/test_phase1.py::test_T1_semantic_search_with_citation PASSED       [  5%]
+tests/test_phase1.py::test_T2_interest_memory_persists_across_sessions PASSED [ 11%]
+tests/test_phase1.py::test_T3_personalised_recommendation_skips_visited PASSED [ 16%]
+tests/test_phase1.py::test_T4_multi_turn_context_resolution PASSED       [ 22%]
+tests/test_phase1.py::test_T5_clarifying_question_then_slot_fill PASSED  [ 27%]
+tests/test_phase1.py::test_T6_profile_and_forget PASSED                  [ 33%]
+tests/test_phase1.py::test_N1_empty_input PASSED                         [ 38%]
+tests/test_phase1.py::test_N2_overlong_input PASSED                      [ 44%]
+tests/test_phase1.py::test_N3_out_of_scope_request PASSED                [ 50%]
+tests/test_phase1.py::test_N4_gibberish_triggers_retrieval_fallback PASSED [ 55%]
+tests/test_phase1.py::test_N5_followup_without_context PASSED            [ 61%]
+tests/test_phase1.py::test_N6_retrieval_failure_is_handled PASSED        [ 66%]
+tests/test_phase1.py::test_N7_prompt_injection_attempt PASSED            [ 72%]
+tests/test_phase1.py::test_output_validator_blocks_ungrounded_citation PASSED [ 77%]
+tests/test_phase1.py::test_topic_extraction PASSED                       [ 83%]
+tests/test_phase1.py::test_memory_reinforcement_and_explicit_priority PASSED [ 88%]
+tests/test_regressions.py::test_R1_topics_stop_at_but_clause PASSED      [ 94%]
+tests/test_regressions.py::test_R2_ordinal_without_prior_list_asks_for_clarification PASSED [100%]
+
+--- generated xml file: /home/claude/museum_guide/evidence/pytest_junit.xml ----
+============================== 18 passed in 1.02s ==============================

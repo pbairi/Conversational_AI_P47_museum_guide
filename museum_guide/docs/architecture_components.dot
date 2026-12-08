@@ -1,0 +1,29 @@
+digraph C {
+  rankdir=TB; fontname="Helvetica"; nodesep=0.35; ranksep=0.6; pad=0.3; compound=true;
+  node [shape=record, style="filled", fontname="Helvetica", fontsize=16, color="#44546A"];
+  edge [fontname="Helvetica", fontsize=16, color="#44546A"];
+  labelloc=t; fontsize=24;
+  label="Figure 2 - Component-level diagram: modules, interfaces and where conversation state is read / updated";
+
+  cli  [fillcolor="#FFF2CC", label="{cli.py / chat.py|build_guide(visitor, db)\lmain(): input loop, --trace\l}"];
+  nlu  [fillcolor="#E2EFDA", label="{nlu.py  (L1-L3)|clean_input(raw) → (text, error)\lparse(text, find_titles, pending) → Parsed\l   (intent, topics, ordinal)\lextract_topics(phrase)\l}"];
+  orch [fillcolor="#DDEBF7", label="{orchestrator.py - Orchestrator  (L1-L3)|handle(raw) → Reply(text, trace)\l_target(): title, then ordinal, then focus\l_do_search _do_detail _do_location _do_interest\l_do_recommend _do_visited _do_profile _do_forget\l}"];
+  ret  [fillcolor="#FCE4D6", label="{retriever.py  (L6)|search(query, k, exclude) → list of Hit\lrelated(id, k) → list of Hit\lfind_by_title(text) → list of ids\lsave_index option (writes .faiss)\l}"];
+  emb  [fillcolor="#FCE4D6", label="{embedder.py  (L6)|SBertEmbedder  (preferred)\lLSAEmbedder  (offline fallback)\lencode(texts) → unit vectors\l}"];
+  faiss[fillcolor="#EDEDED", shape=cylinder, label="FAISS IndexFlatIP\n(in-memory; .faiss file saved)"];
+  data [fillcolor="#EDEDED", shape=cylinder, label="data/exhibits.json\n30 synthetic exhibits"];
+  mem  [fillcolor="#FCE4D6", label="{memory.py - MemoryStore  (L5)|get_state / set_state  (session)\ladd_interest / get_interests (profile)\lmark_visited / get_visited\lforget_visitor / log_turn\l}"];
+  db   [fillcolor="#FCE4D6", shape=cylinder, label="SQLite file\nvisitors, interests, visited,\nsessions, turns"];
+  resp [fillcolor="#E2EFDA", label="{responder.py  (L2-L3)|templates: search / lookup / detail /\l  location / recommend / fallback\lvalidate_reply(text, allowed, known)\l}"];
+
+  cli -> orch [label="text in / Reply out"];
+  orch -> nlu [label="1. clean_input, 3. parse"];
+  orch -> mem [label="2. READ state (focus, last_results,\npending) + profile", color="#C55A11", fontcolor="#C55A11", penwidth=2];
+  orch -> mem [label="6. WRITE state + interests + turn log", color="#C55A11", fontcolor="#C55A11", penwidth=2];
+  orch -> ret [label="4. search / related / find_by_title"];
+  ret -> emb [label="encode()"];
+  ret -> faiss [label="add / search"];
+  ret -> data [label="load", style=dotted];
+  mem -> db [label="SQL"];
+  orch -> resp [label="4b. format reply\n5. validate_reply"];
+}

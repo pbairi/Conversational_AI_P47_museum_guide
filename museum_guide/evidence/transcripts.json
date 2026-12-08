@@ -1,0 +1,829 @@
+{
+ "S1": {
+  "title": "Semantic topic search with citations (L6)",
+  "turns": [
+   {
+    "turn": 1,
+    "user": "Tell me about dinosaurs and fossils",
+    "reply": "Best match for \"Tell me about dinosaurs and fossils\":\nRidgeback Titan - Natural History, Ground Floor, Room N1 (c. 150 million years ago)\n  A nine-metre fossil skeleton of a plant-eating dinosaur with a spiny ridge along its back. A digital layer shows how muscles and skin may have covered the bones. [E20]\nAlso relevant:\n  2. Devonian Seas Fossil Slab (Natural History, Ground Floor, Room N1) [E24]\nYou can ask \"where is it?\", \"tell me more\", or refer to \"the second one\".",
+    "trace": {
+     "retrieval": [
+      {
+       "id": "E20",
+       "score": 0.97
+      },
+      {
+       "id": "E24",
+       "score": 0.63
+      }
+     ],
+     "state_read": {
+      "focus_id": null,
+      "last_results": [],
+      "pending": null
+     },
+     "intent": "search",
+     "action": "search",
+     "validation": {
+      "ok": true,
+      "problems": []
+     },
+     "state_write": {
+      "focus_id": "E20",
+      "last_results": [
+       "E20",
+       "E24"
+      ],
+      "pending": null,
+      "memory_writes": [
+       "inferred_interest:dinosaur,fossil"
+      ]
+     },
+     "latency_ms": 8.5
+    }
+   },
+   {
+    "turn": 2,
+    "user": "Where can I see something about ancient Egypt?",
+    "reply": "Here is where you can see matching exhibits:\n  1. Mummy Case of Nebet-Aset (Ancient Worlds, Floor 1, Room A3) [E05]\n  2. Sunbarque of Khenu-Ra (Ancient Worlds, Floor 1, Room A1) [E01]\n  3. Devonian Seas Fossil Slab (Natural History, Ground Floor, Room N1) [E24]",
+    "trace": {
+     "retrieval": [
+      {
+       "id": "E05",
+       "score": 0.884
+      },
+      {
+       "id": "E01",
+       "score": 0.846
+      },
+      {
+       "id": "E24",
+       "score": 0.421
+      }
+     ],
+     "state_read": {
+      "focus_id": "E20",
+      "last_results": [
+       "E20",
+       "E24"
+      ],
+      "pending": null
+     },
+     "intent": "location",
+     "action": "location",
+     "validation": {
+      "ok": true,
+      "problems": []
+     },
+     "state_write": {
+      "focus_id": "E05",
+      "last_results": [
+       "E05",
+       "E01",
+       "E24"
+      ],
+      "pending": null,
+      "memory_writes": [
+       "inferred_interest:egypt,mummy"
+      ]
+     },
+     "latency_ms": 5.0
+    }
+   }
+  ]
+ },
+ "S2": {
+  "title": "Interest memory persisted across sessions (L5)",
+  "turns": [
+   {
+    "turn": 1,
+    "user": "I love astronomy and the ocean",
+    "reply": "Noted - I'll remember that you like astronomy and ocean.\nBased on what you just told me, you might enjoy:\n  1. Brass Orrery of the Solar System (Science and Space, Floor 2, Room S2) - because: you like astronomy [E09]\n  2. Spice Route Navigation Chart (Maritime and Trade Heritage, Lower Level, Room T1) - because: you like ocean [E25]\n  3. Astrolabe and Sextant Cabinet (Maritime and Trade Heritage, Lower Level, Room T2) - because: you like astronomy [E27]\nYou can ask \"where is it?\", \"tell me more\", or refer to \"the second one\".",
+    "trace": {
+     "retrieval": [
+      {
+       "interest": "astronomy",
+       "id": "E09",
+       "score": 0.903
+      },
+      {
+       "interest": "astronomy",
+       "id": "E27",
+       "score": 0.743
+      },
+      {
+       "interest": "astronomy",
+       "id": "E11",
+       "score": 0.686
+      },
+      {
+       "interest": "ocean",
+       "id": "E25",
+       "score": 0.704
+      },
+      {
+       "interest": "ocean",
+       "id": "E19",
+       "score": 0.59
+      },
+      {
+       "interest": "ocean",
+       "id": "E27",
+       "score": 0.452
+      },
+      {
+       "interest": "ocean",
+       "id": "E26",
+       "score": 0.406
+      }
+     ],
+     "state_read": {
+      "focus_id": null,
+      "last_results": [],
+      "pending": null
+     },
+     "intent": "interest",
+     "action": "interest",
+     "validation": {
+      "ok": true,
+      "problems": []
+     },
+     "state_write": {
+      "focus_id": null,
+      "last_results": [
+       "E09",
+       "E25",
+       "E27"
+      ],
+      "pending": null,
+      "memory_writes": [
+       "explicit_interest:astronomy,ocean"
+      ]
+     },
+     "latency_ms": 7.4
+    }
+   },
+   {
+    "event": "new_session",
+    "session": "s2-b"
+   },
+   {
+    "turn": 3,
+    "user": "Hello",
+    "reply": "Welcome back! Last time you told me you like ocean, astronomy. Ask me for a recommendation, or about any exhibit.",
+    "trace": {
+     "retrieval": [],
+     "state_read": {
+      "focus_id": null,
+      "last_results": [],
+      "pending": null
+     },
+     "intent": "greet",
+     "action": "greet",
+     "validation": {
+      "ok": true,
+      "problems": []
+     },
+     "state_write": {
+      "focus_id": null,
+      "last_results": [],
+      "pending": null,
+      "memory_writes": []
+     },
+     "latency_ms": 1.6
+    }
+   }
+  ]
+ },
+ "S3": {
+  "title": "Personalised recommendation that skips visited exhibits (L5 + L6)",
+  "turns": [
+   {
+    "turn": 1,
+    "user": "I like astronomy",
+    "reply": "Noted - I'll remember that you like astronomy.\nBased on what you just told me, you might enjoy:\n  1. Brass Orrery of the Solar System (Science and Space, Floor 2, Room S2) - because: you like astronomy [E09]\n  2. Astrolabe and Sextant Cabinet (Maritime and Trade Heritage, Lower Level, Room T2) - because: you like astronomy [E27]\n  3. Refracting Telescope of 1680 (Science and Space, Floor 2, Room S3) - because: you like astronomy [E11]\nYou can ask \"where is it?\", \"tell me more\", or refer to \"the second one\".",
+    "trace": {
+     "retrieval": [
+      {
+       "interest": "astronomy",
+       "id": "E09",
+       "score": 0.903
+      },
+      {
+       "interest": "astronomy",
+       "id": "E27",
+       "score": 0.743
+      },
+      {
+       "interest": "astronomy",
+       "id": "E11",
+       "score": 0.686
+      }
+     ],
+     "state_read": {
+      "focus_id": null,
+      "last_results": [],
+      "pending": null
+     },
+     "intent": "interest",
+     "action": "interest",
+     "validation": {
+      "ok": true,
+      "problems": []
+     },
+     "state_write": {
+      "focus_id": null,
+      "last_results": [
+       "E09",
+       "E27",
+       "E11"
+      ],
+      "pending": null,
+      "memory_writes": [
+       "explicit_interest:astronomy"
+      ]
+     },
+     "latency_ms": 4.5
+    }
+   },
+   {
+    "turn": 2,
+    "user": "What should I see next?",
+    "reply": "Based on your interests (astronomy), you might enjoy:\n  1. Brass Orrery of the Solar System (Science and Space, Floor 2, Room S2) - because: you like astronomy [E09]\n  2. Astrolabe and Sextant Cabinet (Maritime and Trade Heritage, Lower Level, Room T2) - because: you like astronomy [E27]\n  3. Refracting Telescope of 1680 (Science and Space, Floor 2, Room S3) - because: you like astronomy [E11]\nYou can ask \"where is it?\", \"tell me more\", or refer to \"the second one\".",
+    "trace": {
+     "retrieval": [
+      {
+       "interest": "astronomy",
+       "id": "E09",
+       "score": 0.903
+      },
+      {
+       "interest": "astronomy",
+       "id": "E27",
+       "score": 0.743
+      },
+      {
+       "interest": "astronomy",
+       "id": "E11",
+       "score": 0.686
+      }
+     ],
+     "state_read": {
+      "focus_id": null,
+      "last_results": [
+       "E09",
+       "E27",
+       "E11"
+      ],
+      "pending": null
+     },
+     "intent": "recommend",
+     "action": "recommend",
+     "validation": {
+      "ok": true,
+      "problems": []
+     },
+     "state_write": {
+      "focus_id": null,
+      "last_results": [
+       "E09",
+       "E27",
+       "E11"
+      ],
+      "pending": null,
+      "memory_writes": []
+     },
+     "latency_ms": 1.0
+    }
+   },
+   {
+    "turn": 3,
+    "user": "I have seen the Brass Orrery of the Solar System",
+    "reply": "Marked \"Brass Orrery of the Solar System\" as seen [E09]. That's 1 of 30 exhibits - I'll skip it in future recommendations.",
+    "trace": {
+     "retrieval": [
+      {
+       "resolved_by": "title",
+       "id": "E09"
+      }
+     ],
+     "state_read": {
+      "focus_id": null,
+      "last_results": [
+       "E09",
+       "E27",
+       "E11"
+      ],
+      "pending": null
+     },
+     "intent": "visited",
+     "action": "visited",
+     "validation": {
+      "ok": true,
+      "problems": []
+     },
+     "state_write": {
+      "focus_id": null,
+      "last_results": [
+       "E09",
+       "E27",
+       "E11"
+      ],
+      "pending": null,
+      "memory_writes": [
+       "visited:E09"
+      ]
+     },
+     "latency_ms": 1.4
+    }
+   },
+   {
+    "turn": 4,
+    "user": "What should I see next?",
+    "reply": "Based on your interests (astronomy), you might enjoy:\n  1. Astrolabe and Sextant Cabinet (Maritime and Trade Heritage, Lower Level, Room T2) - because: you like astronomy [E27]\n  2. Refracting Telescope of 1680 (Science and Space, Floor 2, Room S3) - because: you like astronomy [E11]\nYou can ask \"where is it?\", \"tell me more\", or refer to \"the second one\".",
+    "trace": {
+     "retrieval": [
+      {
+       "interest": "astronomy",
+       "id": "E27",
+       "score": 0.743
+      },
+      {
+       "interest": "astronomy",
+       "id": "E11",
+       "score": 0.686
+      }
+     ],
+     "state_read": {
+      "focus_id": null,
+      "last_results": [
+       "E09",
+       "E27",
+       "E11"
+      ],
+      "pending": null
+     },
+     "intent": "recommend",
+     "action": "recommend",
+     "validation": {
+      "ok": true,
+      "problems": []
+     },
+     "state_write": {
+      "focus_id": null,
+      "last_results": [
+       "E27",
+       "E11"
+      ],
+      "pending": null,
+      "memory_writes": []
+     },
+     "latency_ms": 2.1
+    }
+   }
+  ]
+ },
+ "S4": {
+  "title": "Multi-turn context: pronoun, 'tell me more', ordinal reference (L5)",
+  "turns": [
+   {
+    "turn": 1,
+    "user": "Tell me about stars and telescopes",
+    "reply": "Best match for \"Tell me about stars and telescopes\":\nRefracting Telescope of 1680 - Science and Space, Floor 2, Room S3 (1680)\n  A four-metre leather and brass telescope used to chart the moons of Jupiter. Visitors can look through a replica eyepiece to see how astronomers first glimpsed other worlds. [E11]\nAlso relevant:\n  2. Brass Orrery of the Solar System (Science and Space, Floor 2, Room S2) [E09]\n  3. Astrolabe and Sextant Cabinet (Maritime and Trade Heritage, Lower Level, Room T2) [E27]\nYou can ask \"where is it?\", \"tell me more\", or refer to \"the second one\".",
+    "trace": {
+     "retrieval": [
+      {
+       "id": "E11",
+       "score": 0.867
+      },
+      {
+       "id": "E09",
+       "score": 0.763
+      },
+      {
+       "id": "E27",
+       "score": 0.61
+      }
+     ],
+     "state_read": {
+      "focus_id": null,
+      "last_results": [],
+      "pending": null
+     },
+     "intent": "search",
+     "action": "search",
+     "validation": {
+      "ok": true,
+      "problems": []
+     },
+     "state_write": {
+      "focus_id": "E11",
+      "last_results": [
+       "E11",
+       "E09",
+       "E27"
+      ],
+      "pending": null,
+      "memory_writes": [
+       "inferred_interest:astronomy,telescope"
+      ]
+     },
+     "latency_ms": 5.0
+    }
+   },
+   {
+    "turn": 2,
+    "user": "Where is it?",
+    "reply": "\"Refracting Telescope of 1680\" is in Science and Space, Floor 2, Room S3. [E11]",
+    "trace": {
+     "retrieval": [
+      {
+       "resolved_by": "focus",
+       "id": "E11"
+      }
+     ],
+     "state_read": {
+      "focus_id": "E11",
+      "last_results": [
+       "E11",
+       "E09",
+       "E27"
+      ],
+      "pending": null
+     },
+     "intent": "location",
+     "action": "location",
+     "validation": {
+      "ok": true,
+      "problems": []
+     },
+     "state_write": {
+      "focus_id": "E11",
+      "last_results": [
+       "E11",
+       "E09",
+       "E27"
+      ],
+      "pending": null,
+      "memory_writes": []
+     },
+     "latency_ms": 0.2
+    }
+   },
+   {
+    "turn": 3,
+    "user": "Tell me more",
+    "reply": "More about Refracting Telescope of 1680:\n  A four-metre leather and brass telescope used to chart the moons of Jupiter. Visitors can look through a replica eyepiece to see how astronomers first glimpsed other worlds. [E11]\n  Period: 1680. Themes: astronomy, telescope, optics, observation.\n  In the same room: Wonders of Electricity Lab [E12]\n  Visitors who like this also enjoy: Brass Orrery of the Solar System [E09]; Lunar Rover Test Chassis LRV-T2 [E08]",
+    "trace": {
+     "retrieval": [
+      {
+       "resolved_by": "focus",
+       "id": "E11"
+      }
+     ],
+     "state_read": {
+      "focus_id": "E11",
+      "last_results": [
+       "E11",
+       "E09",
+       "E27"
+      ],
+      "pending": null
+     },
+     "intent": "detail",
+     "action": "detail",
+     "validation": {
+      "ok": true,
+      "problems": []
+     },
+     "state_write": {
+      "focus_id": "E11",
+      "last_results": [
+       "E11",
+       "E09",
+       "E27"
+      ],
+      "pending": null,
+      "memory_writes": [
+       "inferred_interest:astronomy,telescope"
+      ]
+     },
+     "latency_ms": 2.1
+    }
+   },
+   {
+    "turn": 4,
+    "user": "Where is the second one?",
+    "reply": "\"Brass Orrery of the Solar System\" is in Science and Space, Floor 2, Room S2. [E09]",
+    "trace": {
+     "retrieval": [
+      {
+       "resolved_by": "ordinal",
+       "id": "E09"
+      }
+     ],
+     "state_read": {
+      "focus_id": "E11",
+      "last_results": [
+       "E11",
+       "E09",
+       "E27"
+      ],
+      "pending": null
+     },
+     "intent": "location",
+     "action": "location",
+     "validation": {
+      "ok": true,
+      "problems": []
+     },
+     "state_write": {
+      "focus_id": "E09",
+      "last_results": [
+       "E11",
+       "E09",
+       "E27"
+      ],
+      "pending": null,
+      "memory_writes": []
+     },
+     "latency_ms": 1.3
+    }
+   }
+  ]
+ },
+ "S5": {
+  "title": "Clarifying question and slot filling (L5)",
+  "turns": [
+   {
+    "turn": 1,
+    "user": "What should I see?",
+    "reply": "I'd love to suggest something - what topics do you enjoy? For example: space, ancient history, art, ocean life.",
+    "trace": {
+     "retrieval": [],
+     "state_read": {
+      "focus_id": null,
+      "last_results": [],
+      "pending": null
+     },
+     "intent": "recommend",
+     "action": "recommend",
+     "validation": {
+      "ok": true,
+      "problems": []
+     },
+     "state_write": {
+      "focus_id": null,
+      "last_results": [],
+      "pending": "awaiting_interests",
+      "memory_writes": []
+     },
+     "latency_ms": 2.3
+    }
+   },
+   {
+    "turn": 2,
+    "user": "space and old ships",
+    "reply": "Noted - I'll remember that you like space and old ships.\nBased on what you just told me, you might enjoy:\n  1. Meteorite Wall (Science and Space, Floor 2, Room S2) - because: you like space [E10]\n  2. Treasure Chest of the Sea Mirage (Maritime and Trade Heritage, Lower Level, Room T2) - because: you like old ships [E28]\n  3. Lunar Rover Test Chassis LRV-T2 (Science and Space, Floor 2, Room S1) - because: you like space [E08]\nYou can ask \"where is it?\", \"tell me more\", or refer to \"the second one\".",
+    "trace": {
+     "retrieval": [
+      {
+       "interest": "space",
+       "id": "E10",
+       "score": 0.77
+      },
+      {
+       "interest": "space",
+       "id": "E08",
+       "score": 0.598
+      },
+      {
+       "interest": "space",
+       "id": "E11",
+       "score": 0.445
+      },
+      {
+       "interest": "space",
+       "id": "E09",
+       "score": 0.328
+      },
+      {
+       "interest": "old ships",
+       "id": "E28",
+       "score": 0.66
+      },
+      {
+       "interest": "old ships",
+       "id": "E29",
+       "score": 0.556
+      },
+      {
+       "interest": "old ships",
+       "id": "E30",
+       "score": 0.427
+      },
+      {
+       "interest": "old ships",
+       "id": "E26",
+       "score": 0.352
+      }
+     ],
+     "state_read": {
+      "focus_id": null,
+      "last_results": [],
+      "pending": "awaiting_interests"
+     },
+     "intent": "interest",
+     "action": "interest",
+     "validation": {
+      "ok": true,
+      "problems": []
+     },
+     "state_write": {
+      "focus_id": null,
+      "last_results": [
+       "E10",
+       "E28",
+       "E08"
+      ],
+      "pending": null,
+      "memory_writes": [
+       "explicit_interest:space,old ships"
+      ]
+     },
+     "latency_ms": 4.6
+    }
+   }
+  ]
+ },
+ "S6": {
+  "title": "Memory transparency and forgetting (L5)",
+  "turns": [
+   {
+    "turn": 1,
+    "user": "I love gems and minerals",
+    "reply": "Noted - I'll remember that you like gems and minerals.\nBased on what you just told me, you might enjoy:\n  1. Gem and Mineral Vault (Natural History, Ground Floor, Room N3) - because: you like gems [E22]\nYou can ask \"where is it?\", \"tell me more\", or refer to \"the second one\".",
+    "trace": {
+     "retrieval": [
+      {
+       "interest": "gems",
+       "id": "E22",
+       "score": 0.998
+      },
+      {
+       "interest": "minerals",
+       "id": "E22",
+       "score": 0.998
+      }
+     ],
+     "state_read": {
+      "focus_id": null,
+      "last_results": [],
+      "pending": null
+     },
+     "intent": "interest",
+     "action": "interest",
+     "validation": {
+      "ok": true,
+      "problems": []
+     },
+     "state_write": {
+      "focus_id": null,
+      "last_results": [
+       "E22"
+      ],
+      "pending": null,
+      "memory_writes": [
+       "explicit_interest:gems,minerals"
+      ]
+     },
+     "latency_ms": 5.6
+    }
+   },
+   {
+    "turn": 2,
+    "user": "Tell me about the Gem and Mineral Vault",
+    "reply": "Gem and Mineral Vault - Natural History, Ground Floor, Room N3 (Millions of years)\n  A dimly lit vault displaying giant quartz crystals, raw and cut gemstones and glowing fluorescent minerals under ultraviolet light. Displays explain how heat and pressure inside the Earth form crystals. [E22]",
+    "trace": {
+     "retrieval": [],
+     "state_read": {
+      "focus_id": null,
+      "last_results": [
+       "E22"
+      ],
+      "pending": null
+     },
+     "intent": "search",
+     "action": "search",
+     "validation": {
+      "ok": true,
+      "problems": []
+     },
+     "state_write": {
+      "focus_id": "E22",
+      "last_results": [
+       "E22"
+      ],
+      "pending": null,
+      "memory_writes": [
+       "inferred_interest:minerals,crystals"
+      ]
+     },
+     "latency_ms": 3.4
+    }
+   },
+   {
+    "turn": 3,
+    "user": "What do you remember about me?",
+    "reply": "Here is what I remember about you:\n  Interests you told me: minerals, gems\n  Topics I inferred from your questions: crystals\n  Exhibits you've seen: none yet",
+    "trace": {
+     "retrieval": [],
+     "state_read": {
+      "focus_id": "E22",
+      "last_results": [
+       "E22"
+      ],
+      "pending": null
+     },
+     "intent": "profile",
+     "action": "profile",
+     "validation": {
+      "ok": true,
+      "problems": []
+     },
+     "state_write": {
+      "focus_id": "E22",
+      "last_results": [
+       "E22"
+      ],
+      "pending": null,
+      "memory_writes": []
+     },
+     "latency_ms": 0.2
+    }
+   },
+   {
+    "turn": 4,
+    "user": "Forget my interests",
+    "reply": "Done - I've erased your saved interests and visited list. We can start fresh.",
+    "trace": {
+     "retrieval": [],
+     "state_read": {
+      "focus_id": "E22",
+      "last_results": [
+       "E22"
+      ],
+      "pending": null
+     },
+     "intent": "forget",
+     "action": "forget",
+     "validation": {
+      "ok": true,
+      "problems": []
+     },
+     "state_write": {
+      "focus_id": "E22",
+      "last_results": [
+       "E22"
+      ],
+      "pending": null,
+      "memory_writes": [
+       "forget_visitor"
+      ]
+     },
+     "latency_ms": 1.5
+    }
+   },
+   {
+    "turn": 5,
+    "user": "What do you remember about me?",
+    "reply": "Here is what I remember about you:\n  Interests you told me: none yet\n  Topics I inferred from your questions: none yet\n  Exhibits you've seen: none yet",
+    "trace": {
+     "retrieval": [],
+     "state_read": {
+      "focus_id": "E22",
+      "last_results": [
+       "E22"
+      ],
+      "pending": null
+     },
+     "intent": "profile",
+     "action": "profile",
+     "validation": {
+      "ok": true,
+      "problems": []
+     },
+     "state_write": {
+      "focus_id": "E22",
+      "last_results": [
+       "E22"
+      ],
+      "pending": null,
+      "memory_writes": []
+     },
+     "latency_ms": 0.2
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,40 @@
+digraph G {
+  rankdir=TB; fontname="Helvetica"; nodesep=0.3; ranksep=0.5; pad=0.3; newrank=true;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=18, margin="0.18,0.10", color="#44546A"];
+  edge [fontname="Helvetica", fontsize=16, color="#44546A"];
+  labelloc=t; fontsize=24;
+  label="Figure 1 - Overall architecture and turn flow (Museum Guide, P47)";
+
+  user [label="Visitor (CLI text)", fillcolor="#FFF2CC", shape=oval];
+  val  [label="1. Input validation\nand cleaning\n(empty, too long, no text)", fillcolor="#E2EFDA"];
+  nlu  [label="3. Intent and slot parsing\n(rule-based, priority order)\nintent + topics + ordinal", fillcolor="#E2EFDA"];
+  orch [label="4. Orchestrator / dialogue manager\n(goal-action loop)\nchooses ONE action per turn", fillcolor="#DDEBF7", penwidth=2.2];
+
+  look [label="Exact exhibit lookup\n(title-match tool)", fillcolor="#EDEDED"];
+  ret  [label="L6  Semantic retrieval\nembedder -> FAISS index\ncosine >= threshold", fillcolor="#FCE4D6", penwidth=2.2];
+  memop[label="L5  Memory operations\ninterests, visited,\nprofile, forget", fillcolor="#FCE4D6", penwidth=2.2];
+  clar [label="Clarifying question\n(sets pending slot)", fillcolor="#EDEDED"];
+
+  resp [label="Response composer\ntemplates over exhibit records\nwith [E##] citations", fillcolor="#E2EFDA"];
+  outv [label="5. Output validation\ncitations exist and were\nretrieved this turn; length limit", fillcolor="#E2EFDA"];
+  err  [label="Error handler\nany exception -> safe\nrecovery message", fillcolor="#F8CBAD"];
+
+  mem  [label="SQLite memory store\nvisitor profile (long-term)\nsession state (short-term)\nturn log", shape=cylinder, fillcolor="#FCE4D6", penwidth=2.2];
+  data [label="exhibits.json\n30 synthetic exhibits", shape=cylinder, fillcolor="#EDEDED"];
+
+  user -> val [label=" raw text"];
+  val -> nlu [label=" clean text"];
+  val -> user [label=" invalid input:\n re-prompt", style=dashed, constraint=false];
+  nlu -> orch [label=" Parsed"];
+  mem -> orch [label=" 2. READ state:\n focus, last results,\n pending, profile", color="#C55A11", fontcolor="#C55A11", penwidth=2.2, constraint=false];
+  orch -> look; orch -> ret; orch -> memop; orch -> clar;
+  data -> ret [style=dotted]; data -> look [style=dotted];
+  memop -> mem [label=" profile\n writes", color="#C55A11", fontcolor="#C55A11"];
+  look -> resp; ret -> resp; memop -> resp; clar -> resp;
+  resp -> outv;
+  outv -> user [label=" 7. validated reply", style=bold, constraint=false];
+  orch -> mem [label=" 6. WRITE state:\n focus, results, pending,\n inferred interests, turn log", color="#C55A11", fontcolor="#C55A11", penwidth=2.2, constraint=false];
+  orch -> err [style=dotted, label=" on exception"];
+  err -> user [style=dotted, constraint=false];
+  {rank=same; look; ret; memop; clar}
+}

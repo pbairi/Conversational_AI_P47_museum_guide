@@ -1,0 +1,6 @@
+# Lightweight install: everything the project needs WITHOUT sentence-transformers / PyTorch.
+# The app then uses its built-in offline LSA embeddings (EMBEDDER=auto falls back automatically).
+numpy>=1.26
+faiss-cpu>=1.8
+scikit-learn>=1.4
+pytest>=8.0
