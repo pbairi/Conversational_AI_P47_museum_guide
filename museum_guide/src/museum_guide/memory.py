@@ -1,4 +1,4 @@
-"""Persistent conversation + visitor memory in SQLite (L5).
+"""Persistent conversation + visitor memory in SQLite (L5)....
 
 Two memory layers live in one database file:
   * Session state (short-term): focus exhibit, last result list, pending clarifying question, turn log.
